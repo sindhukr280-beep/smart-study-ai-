@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071923">
+  <title>SMART STUDY AI</title>
+  <style>
+    :root {
+      --bg: #06141d;
+      --panel: #0c202b;
+      --panel-2: #102936;
+      --cyan: #22d3ee;
+      --cyan-dark: #0891b2;
+      --text: #e8f7fb;
+      --muted: #9bb4bf;
+      --line: rgba(148, 220, 235, .15);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top right, #103849 0, transparent 34%), var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .wrap { width: min(100% - 32px, 980px); margin: 0 auto; padding: 28px 0 48px; }
+    header { display: flex; align-items: center; gap: 13px; margin-bottom: 30px; }
+    .logo {
+      width: 48px; height: 48px; display: grid; place-items: center;
+      border-radius: 15px; color: #04202a; font-size: 23px; font-weight: 900;
+      background: linear-gradient(135deg, #67e8f9, #06b6d4);
+      box-shadow: 0 8px 28px rgba(34, 211, 238, .22);
+    }
+    h1 { margin: 0; font-size: clamp(20px, 4vw, 27px); letter-spacing: .5px; }
+    .tagline { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
+    .hero { margin: 22px 0 24px; }
+    .eyebrow { color: var(--cyan); font-size: 12px; font-weight: 800; letter-spacing: 2px; }
+    h2 { margin: 8px 0; font-size: clamp(26px, 6vw, 40px); line-height: 1.12; }
+    .hero p { color: var(--muted); line-height: 1.6; margin: 10px 0 0; }
+    .card {
+      background: linear-gradient(145deg, rgba(16, 41, 54, .96), rgba(9, 29, 40, .96));
+      border: 1px solid var(--line); border-radius: 20px; padding: 22px;
+      box-shadow: 0 18px 55px rgba(0,0,0,.18);
+    }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+    .field { display: flex; flex-direction: column; gap: 8px; }
+    label { color: #c7e2e9; font-size: 13px; font-weight: 650; }
+    select, textarea {
+      width: 100%; border: 1px solid var(--line); border-radius: 12px;
+      background: #071923; color: var(--text); padding: 13px 14px;
+      font: inherit; outline: none;
+    }
+    select:focus, textarea:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(34,211,238,.1); }
+    textarea { min-height: 140px; resize: vertical; line-height: 1.5; }
+    .question { margin-top: 16px; }
+    .modes { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+    .mode {
+      border: 1px solid var(--line); border-radius: 999px; padding: 9px 13px;
+      color: #c6e3ea; background: #091d27; cursor: pointer; font: inherit; font-size: 13px;
+    }
+    .mode.active { border-color: var(--cyan); color: var(--cyan); background: rgba(34,211,238,.09); }
+    .submit {
+      width: 100%; margin-top: 18px; border: 0; border-radius: 13px; padding: 14px 18px;
+      color: #03212b; background: linear-gradient(100deg, #67e8f9, #06b6d4);
+      font: inherit; font-weight: 800; cursor: pointer;
+    }
+    .submit:disabled { opacity: .6; cursor: wait; }
+    .result { margin-top: 18px; white-space: pre-wrap; line-height: 1.7; color: #e0f5f8; }
+    .result:empty { display: none; }
+    .hint { margin: 12px 2px 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+    .feature { border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: rgba(12,32,43,.7); }
+    .feature b { display: block; color: var(--cyan); font-size: 14px; margin-bottom: 5px; }
+    .feature span { color: var(--muted); font-size: 12px; }
+    footer { text-align: center; color: #7895a1; font-size: 12px; padding-top: 25px; }
+    @media (max-width: 620px) {
+      .wrap { width: min(100% - 22px, 980px); padding-top: 20px; }
+      .card { padding: 16px; border-radius: 17px; }
+      .grid, .features { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="logo" aria-hidden="true">S</div>
+      <div>
+        <h1>SMART STUDY AI</h1>
+        <p class="tagline">Learn clearly. Practice confidently.</p>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">YOUR AI STUDY PARTNER</div>
+      <h2>Study smarter,<br><span style="color:var(--cyan)">every day.</span></h2>
+      <p>Ask questions, understand lessons, create revision notes and practise for your exams.</p>
+    </section>
+
+    <section class="card" aria-labelledby="ask-title">
+      <h3 id="ask-title" style="margin:0 0 18px;font-size:19px">Ask SMART STUDY AI</h3>
+
+      <div class="grid">
+        <div class="field">
+          <label for="classLevel">Class</label>
+          <select id="classLevel">
+            <option value="">Select class</option>
+            <option>Class 1</option><option>Class 2</option><option>Class 3</option>
+            <option>Class 4</option><option>Class 5</option><option>Class 6</option>
+            <option>Class 7</option><option>Class 8</option><option>Class 9</option>
+            <option>Class 10</option><option>Class 11</option><option>Class 12</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="subject">Subject</label>
+          <select id="subject">
+            <option value="">Select subject</option>
+            <option>Mathematics</option><option>Science</option><option>Physics</option>
+            <option>Chemistry</option><option>Biology</option><option>Social Science</option>
+            <option>English</option><option>Malayalam</option><option>Computer Science</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="language">Answer language</label>
+          <select id="language">
+            <option value="Malayalam">Malayalam</option>
+            <option value="English">English</option>
+            <option value="Manglish">Manglish</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="mode">What do you need?</label>
+          <select id="mode">
+            <option value="Detailed explanation">Detailed explanation</option>
+            <option value="Study notes">Study notes</option>
+            <option value="Important questions with answers">Important questions with answers</option>
+            <option value="Practice question paper with answer key">Practice question paper with answer key</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field question">
+        <label for="question">Your question</label>
+        <textarea id="question" placeholder="Type your lesson, doubt or question here..."></textarea>
+      </div>
+      <button class="submit" id="askButton" type="button">✦ Ask AI</button>
+      <p class="hint">Your question will be sent to your own backend at <strong>/api/ask</strong>. Connect the backend before using the AI feature.</p>
+      <div class="result" id="result" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="features" aria-label="Study features">
+      <div class="feature"><b>✦ Study Notes</b><span>Simple, clear revision notes.</span></div>
+      <div class="feature"><b>◎ Important Q&amp;A</b><span>Review key questions and answers.</span></div>
+      <div class="feature"><b>▤ Practice Papers</b><span>Practise with answer keys.</span></div>
+    </section>
+
+    <footer>SMART STUDY AI · Made for learning</footer>
+  </main>
+
+  <script>
+    // The backend will be created separately. Never put your Gemini API key in this file.
+    const askButton = document.getElementById("askButton");
+    const result = document.getElementById("result");
+
+    askButton.addEventListener("click", async () => {
+      const classLevel = document.getElementById("classLevel").value;
+      const subject = document.getElementById("subject").value;
+      const language = document.getElementById("language").value;
+      const mode = document.getElementById("mode").value;
+      const question = document.getElementById("question").value.trim();
+
+      if (!question) {
+        result.textContent = "Please enter your question.";
+        return;
+      }
+
+      askButton.disabled = true;
+      askButton.textContent = "Please wait...";
+      result.textContent = "Connecting to your study assistant...";
+
+      try {
+        const response = await fetch("/api/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ classLevel, subject, language, mode, question })
+        });
+
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error || "The server could not answer. Please try again.");
+        result.textContent = data.answer || data.response || "No answer was returned by the server.";
+      } catch (error) {
+        result.textContent = "Backend connection is not ready yet. We will connect Node.js and Gemini API in the next steps.\n\n" + error.message;
+      } finally {
+        askButton.disabled = false;
+        askButton.textContent = "✦ Ask AI";
+      }
+    });
+  </script>
+</body>
+</html>
